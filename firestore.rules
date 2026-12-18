@@ -66,13 +66,11 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
-    // Restrict access strictly to the bootstrapped admin UIDs (temporarily allowing both
-    // the existing and new UID during Google account ownership transition) or a
-    // server-assigned admin custom claim.
+    // Restrict access strictly to the bootstrapped admin UID or a server-assigned
+    // admin custom claim.
     // This prevents unauthorized access even if someone registers a new account via public sign-up.
     function isAdmin() {
-      return isOwner('wBEHwFAGi3TpY6C0BimjRgDTfe92') ||
-        isOwner('8IeQWuEWEURUZqnq7TYGLs8JGSo1') ||
+      return isOwner('8IeQWuEWEURUZqnq7TYGLs8JGSo1') ||
         (isAuthenticated() && request.auth.token.get('admin', false) == true);
     }
 
